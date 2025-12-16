@@ -1,0 +1,15 @@
+name = "LDatalog"
+version = "0.1.0"
+defaultTargets = ["ldatalog"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.22.0"
+
+[[lean_lib]]
+name = "LDatalog"
+
+[[lean_exe]]
+name = "ldatalog"
+root = "Main"
