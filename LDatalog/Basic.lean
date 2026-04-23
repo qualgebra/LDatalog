@@ -57,7 +57,6 @@ def elabFact (l: Option Ident): TSyntax `fact → CommandElabM (TSyntaxArray `id
         | none => mkFreshIdent (← `("axiom"))
     let stx ← `(@[datalog_rule] axiom $id:ident : $a)
     elabCommand stx
-    logInfo m!"{a} {stx}"
     return #[id]
 | _ => throwError ""
 
@@ -77,14 +76,11 @@ def createMVars (t: TSyntax `term): TermElabM (TSyntax `term) := do
 def runQuery (goal': TSyntax `term): TermElabM (Expr × Expr) := do
     let goal ← createMVars goal'
     let goalExpr ← Term.elabTerm goal none
-    logInfo m!"goalExpr: {goalExpr}"
 
     let lbl := mkIdent `datalog_rule
     let tac ← `(tactic| intros; solve_by_elim using $lbl)
-    logInfo m!"tactic: {tac}"
 
     let goalMV ← mkFreshExprMVar (some goalExpr)
-    logInfo m!"goalMV: {goalMV}"
     let _ ← runTactic goalMV.mvarId! tac
 
     let result ← instantiateMVars goalMV
@@ -94,14 +90,11 @@ def runQuery (goal': TSyntax `term): TermElabM (Expr × Expr) := do
 def elabQuery (l: Option Ident): TSyntax `query → CommandElabM (TSyntaxArray `ident)
 | `(query| $q:atom ?) => do
     let (a', _) ← parseAtom q
-    logInfo m!"adjusted term: {a'}"
     let id ←
         match l with
         | some x => pure x
         | none => mkFreshIdent (← `("query"))
     let (prf, th) ← liftTermElabM <| runQuery a'
-    logInfo m!"prf: {prf}"
-    logInfo m!"th: {th}"
     let thStx ← liftTermElabM <| PrettyPrinter.delab th
     let prfStx ← liftTermElabM <| PrettyPrinter.delab prf
     let stx ← `(@[datalog_rule] theorem $id:ident : $thStx := $prfStx)
@@ -122,7 +115,6 @@ def elabRule (l: Option Ident): TSyntax `rule → CommandElabM (TSyntaxArray `id
             | none => mkFreshIdent (← `(prop))
         let b'' ← b'.foldrM (λ x y ↦ `($x → $y)) h'
         let stx ← `(@[datalog_rule] axiom $n : $b'')
-        logInfo m!"{stx}"
         elabCommand stx
         return #[n]
 | _ => throwError ""
@@ -135,7 +127,6 @@ def elabStatement: TSyntax `statement → CommandElabM (TSyntaxArray `ident)
 | `(statement| $l:ident : $r:rule) => elabRule l r
 | `(statement| $l:ident : $q:query) => elabQuery l q
 | `(statement| use $ids:ident,* .) => do
-        logInfo m!"using {ids.getElems}"
         let es := ids.getElems
         for e in es do
             let cmd ← `(attribute [local datalog_rule] $e)

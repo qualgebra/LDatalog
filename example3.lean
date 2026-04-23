@@ -25,8 +25,18 @@ q0: drv(Real.sin, h?)?
 q1: drv(λ x ↦ Real.cos x + Real.sin x, g?)?
 }
 
+/--
+info:
+theorem q0 : drv sin cos :=
+hasDerivAt_sin
+-/
+#guard_msgs in
 #print q0
-#print q1
 
-#check HasDerivAt
-#check hasDerivAt_sin
+/--
+info:
+theorem q1 : drv (fun x => cos x + sin x) fun x => -sin x + cos x :=
+fun x => HasDerivAt.add (hasDerivAt_cos x) (hasDerivAt_sin x)
+-/
+#guard_msgs in
+#print q1

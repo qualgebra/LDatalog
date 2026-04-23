@@ -13,9 +13,21 @@ f3: edge("b", "d").
 
 q0: path("a", "c")?
 q1: path("b", m?)?
---q2: path("c", "d")? --failing
+-- failing q2: path("c", "d")?
 }
 
+/--
+info:
+theorem q0 : path "a" "c" :=
+r2 (r1 f1) f2
+-/
+#guard_msgs in
 #print q0
+
+/--
+info:
+theorem q1 : path "b" "c" :=
+r1 f2
+-/
+#guard_msgs in
 #print q1
---#print q2 --failing

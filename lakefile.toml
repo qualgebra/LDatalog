@@ -1,15 +1,23 @@
 name = "LDatalog"
 version = "0.1.0"
-defaultTargets = ["ldatalog"]
+defaultTargets = ["example1", "example2", "example3"]
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.22.0"
+rev = "v4.28.0"
 
 [[lean_lib]]
 name = "LDatalog"
 
-[[lean_exe]]
-name = "ldatalog"
-root = "Main"
+[[lean_lib]]
+name = "example1"
+root = "example1"
+
+[[lean_lib]]
+name = "example2"
+root = "example2"
+
+[[lean_lib]]
+name = "example3"
+root = "example3"
