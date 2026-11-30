@@ -1,5 +1,9 @@
-import Lean
-import Lean.Elab.Term
+module
+
+public import Lean
+public meta import Lean
+
+public meta section
 
 open Lean Meta Elab.Tactic Meta.Tactic
 open Lean Elab Command Lean.Meta Lean.Elab.Term
