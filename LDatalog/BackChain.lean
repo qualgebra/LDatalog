@@ -1,9 +1,12 @@
 /-
   Back-chaining tactic based on solve_by_elim
 -/
-import Lean
-import Lean.Elab.Term
-import Batteries.Lean.Meta.InstantiateMVars
+module
+
+public import Lean
+public meta import Lean
+
+public meta section
 
 open Lean Meta Elab.Tactic Meta.Tactic
 open Lean Elab Command Lean.Meta Lean.Elab.Term
@@ -24,7 +27,6 @@ partial def backChaining (ls: List (TermElabM Expr)): TacticM Unit := do
   let simp ← `(tactic| simp)
   let cfg: SolveByElim.SolveByElimConfig := {}
   let _ ← SolveByElim.solveByElim cfg ls (λ _ ↦ ls.mapM id) [goal]
-  goal.instantiateMVars
   let subgoals ← getUnsolvedGoals
   for g in subgoals do
     if ! (← g.isAssigned) then

@@ -12,8 +12,6 @@ structure Rect where
   x₂: ℤ
   y₂: ℤ
 
-inductive intersect: Rect → Rect → Prop
-
 def rect₁ := Rect.mk 50 50 400 100
 
 def rect₂ := Rect.mk 75 25 125 300
@@ -21,6 +19,9 @@ def rect₂ := Rect.mk 75 25 125 300
 def rect₃ := Rect.mk 150 80 425 200
 
 datalog {
+
+/-- Two rectangles intersect. -/
+relation intersect(r : Rect, s : Rect).
 
 overlap: intersect(r₁, r₂) :- (r₂.y₂ ≥ r₁.y₁), (r₂.y₁ ≤ r₁.y₂), (r₂.x₂ ≥ r₁.x₁), (r₂.x₁ ≤ r₁.x₂).
 
@@ -30,19 +31,17 @@ q1: intersect(rect₁, rect₃)?
 }
 
 /--
-info:
-theorem q0 : intersect rect₁ rect₂ :=
-overlap (Int.NonNeg.mk (300 - Nat.succ 49)) (Int.NonNeg.mk (100 - Nat.succ 24)) (Int.NonNeg.mk (125 - Nat.succ 49))
-  (Int.NonNeg.mk (400 - Nat.succ 74))
+info: theorem q0 : intersect rect₁ rect₂ :=
+intersect.overlap (Int.NonNeg.mk (300 - Nat.succ 49)) (Int.NonNeg.mk (100 - Nat.succ 24))
+  (Int.NonNeg.mk (125 - Nat.succ 49)) (Int.NonNeg.mk (400 - Nat.succ 74))
 -/
 #guard_msgs in
 #print q0
 
 /--
-info:
-theorem q1 : intersect rect₁ rect₃ :=
-overlap (Int.NonNeg.mk (200 - Nat.succ 49)) (Int.NonNeg.mk (100 - Nat.succ 79)) (Int.NonNeg.mk (425 - Nat.succ 49))
-  (Int.NonNeg.mk (400 - Nat.succ 149))
+info: theorem q1 : intersect rect₁ rect₃ :=
+intersect.overlap (Int.NonNeg.mk (200 - Nat.succ 49)) (Int.NonNeg.mk (100 - Nat.succ 79))
+  (Int.NonNeg.mk (425 - Nat.succ 49)) (Int.NonNeg.mk (400 - Nat.succ 149))
 -/
 #guard_msgs in
 #print q1

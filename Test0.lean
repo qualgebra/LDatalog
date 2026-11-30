@@ -2,10 +2,9 @@ import LDatalog
 
 -- testing
 
-inductive X: Nat → String → Nat → Prop
-| a (x y:Nat) (z: String): X x z y
-
 datalog {
+
+relation X(x : Nat, s : String, y : Nat).
 
 X(3,"hello",v).
 X(7,"world", 9).

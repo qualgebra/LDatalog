@@ -1,11 +1,12 @@
 name = "LDatalog"
 version = "0.1.0"
-defaultTargets = ["example1", "example2", "example3"]
+defaultTargets = ["LDatalog", "example1", "example2", "example3"]
+testDriver = "Test"
 
 [[require]]
 name = "mathlib"
-scope = "leanprover-community"
-rev = "v4.28.0"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.33.1"
 
 [[lean_lib]]
 name = "LDatalog"
@@ -21,3 +22,7 @@ root = "example2"
 [[lean_lib]]
 name = "example3"
 root = "example3"
+
+[[lean_lib]]
+name = "Test"
+globs = ["Test.+"]
