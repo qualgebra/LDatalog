@@ -1,1 +1,2 @@
-LDatalog: a Datalog Domain Specific Language (DSL) embedded in Lean.
+# LDatalog
+A Datalog Domain Specific Language (DSL) embedded in Lean.

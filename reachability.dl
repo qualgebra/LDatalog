@@ -1,0 +1,11 @@
+.decl edge(from:symbol, to:symbol)
+.decl path(start:symbol, end:symbol)
+
+edge("a", "b").
+edge("b", "c").
+edge("b", "d").
+
+path(x, y) :- edge(x, y).
+path(x, z) :- path(x, y), edge(y, z).
+
+.output path
