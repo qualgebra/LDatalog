@@ -1,3 +1,5 @@
+module
+
 import LDatalog
 import Mathlib
 import ProofWidgets.Data.Svg
@@ -12,11 +14,12 @@ structure Rect where
   x₂: ℤ
   y₂: ℤ
 
-def rect₁ := Rect.mk 50 50 400 100
+-- `meta`: also evaluated at compile time, by `#html` below
+meta def rect₁ := Rect.mk 50 50 400 100
 
-def rect₂ := Rect.mk 75 25 125 300
+meta def rect₂ := Rect.mk 75 25 125 300
 
-def rect₃ := Rect.mk 150 80 425 200
+meta def rect₃ := Rect.mk 150 80 425 200
 
 datalog {
 
@@ -49,6 +52,8 @@ intersect.overlap (Int.NonNeg.mk (200 - Nat.succ 49)) (Int.NonNeg.mk (100 - Nat.
 /-
   using a Lean widget to plot the rectangles in this example
 -/
+meta section
+
 private def frame : Frame where
   xmin   := 0
   ymin   := 0
@@ -85,3 +90,5 @@ def fr' := toFrame #[
 def fr: Svg frame := {elements := background.elements ++ fr'.elements}
 
 #html fr.toHtml
+
+end

@@ -1,3 +1,5 @@
+module
+
 import LDatalog
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
